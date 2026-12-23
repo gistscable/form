@@ -207,6 +207,13 @@
   #inline-success-root .share-form-link-text{color:#000000;border:none;font-size:16px;background:transparent;padding:10px 15px;width:100%;min-width:0;outline:none;font-family:"Nunito Sans"}
   #inline-success-root .share-copy-button{cursor:pointer;color:white;border-radius:50px;font-size:14px;padding:5px 15px;margin:5px;white-space:nowrap;display:flex;align-items:center;background-color:#004BA0}
   #inline-success-root .share-popup-icons{width:40px;margin:15px 5px;cursor:pointer}
+
+  /* booking summary (shown only after submission) */
+  .booking-summary-title{font-size:16px;font-weight:800;letter-spacing:.06em;color:#212121;margin:2px 0 6px;text-transform:uppercase}
+  .booking-row{display:flex;gap:16px;padding:10px 0;border-top:1px solid #ECEEF1}
+  .booking-row .b-label{width:190px;flex:none;font-size:12px;font-weight:800;letter-spacing:.05em;color:#6B7280;text-transform:uppercase;padding-top:2px}
+  .booking-row .b-value{font-size:15px;color:#212121;overflow-wrap:anywhere}
+  @media(max-width:560px){.booking-row{flex-direction:column;gap:2px}.booking-row .b-label{width:auto}}
 </style>
 </head>
 <body>
@@ -561,7 +568,7 @@
 </div><!-- /app -->
 
 <!-- Inline success / article root -->
-<div id="inline-success-root">
+<div id="inline-success-root" style="display:none;">
   <div class="article-page">
 
     <div class="article-card article-submitted" id="article-submitted">
@@ -592,42 +599,19 @@
         </div>
       </div>
     </div>
-
-    <div class="article-ad" id="article-ad-top" style="display:none;">
-      <p class="article-ad__label">Advertisement</p>
-      <div style="width: 100%"></div>
+    <div class="article-card" id="booking-summary" style="display:none;">
+      <h3 class="booking-summary-title">Appointment Booking</h3>
+      <div class="booking-row"><span class="b-label">Name</span><span class="b-value" id="summary-name">—</span></div>
+      <div class="booking-row"><span class="b-label">Phone Number or Email</span><span class="b-value" id="summary-phone">—</span></div>
+      <div class="booking-row"><span class="b-label">Client's Address</span><span class="b-value" id="summary-address">—</span></div>
+      <div class="booking-row"><span class="b-label">Age</span><span class="b-value" id="summary-age">—</span></div>
+      <div class="booking-row"><span class="b-label">Mode of Visit</span><span class="b-value" id="summary-mode">—</span></div>
+      <div class="booking-row"><span class="b-label">Service Needed</span><span class="b-value" id="summary-service">—</span></div>
+      <div class="booking-row"><span class="b-label">Booking Fee</span><span class="b-value" id="summary-fee">—</span></div>
+      <div class="booking-row"><span class="b-label">Payment Method</span><span class="b-value" id="summary-payment">—</span></div>
     </div>
 
-    <article class="article-container" id="article-container">
-      <div class="article-content article-content--head">
-        <h1>Yoga in India 2026: How to Start, What It Costs, and Which Style Fits You</h1>
-      </div>
-      <img class="article-hero" src="assets/sh_1782220736119.jpg" alt="Yoga in India 2026: How to Start, What It Costs, and Which Style Fits You" onerror="this.onerror=null;this.src='https://surveyheartmedia.s3.ap-south-1.amazonaws.com/themes/sh_1782220736119.jpg'">
-      <div class="article-content">
-        <div class="article-meta">
-          <p class="article-byline">24 June 2026,  11:20 AM</p>
-          <div class="share-images">
-            <button class="share-btn" type="button" aria-label="Copy link" onclick="copyArticleLink()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-              <span>Copy</span>
-            </button>
-            <button class="share-btn" type="button" aria-label="Share" onclick="openShare()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"></line></svg>
-              <span>Share</span>
-            </button>
-          </div>
-        </div>
-        <p>If you want to start yoga in India in 2026, the simplest path is to pick a <strong>beginner-friendly Hatha class</strong>, try a free or low-cost option first, then pay only once you know you will keep going. For most people, <strong>online group yoga classes in India</strong> cost about <strong>&#8377;1,500 to &#8377;4,500 a month</strong>, and offline group classes cost roughly the same, while one-on-one personal training costs much more. You do not need fancy gear. A mat, loose clothes, and a quiet corner are enough to begin.</p>
-        <p>First, choose a style that matches your body and goal. <strong>Hatha yoga</strong> is slow, you hold each pose for a few breaths, so it is the easiest for beginners and helps with flexibility and calm. <strong>Vinyasa yoga</strong> is faster, you flow from pose to pose with your breath, so it builds strength and stamina but feels hard if you are new. If you are unsure, start with Hatha for the first month, then try Vinyasa once the basic poses feel natural.</p>
-        <p>Next, decide between online and offline. <strong>Online classes</strong> are cheaper and save travel time, and live teacher-led batches let you ask questions. <strong>Offline studio classes</strong> cost a bit more, around <strong>&#8377;2,000 to &#8377;4,000 a month</strong> for group sessions in a city like Pune, but a teacher can correct your posture in person, which matters early on. If you prefer paying per class, private teachers on platforms like Superprof charge about <strong>&#8377;1,800 an hour</strong>, and personal training can go up to <strong>&#8377;15,000 a month</strong>.</p>
-        <p>You can also start for <strong>free</strong>. The Ministry of AYUSH offers the <strong>Y-Break app</strong>, a free 5-minute yoga routine of simple stretches, breathing, and short meditation that you can do at your desk. It is a low-pressure way to build the daily habit before you spend anything.</p>
-        <p>If you later want to teach, India has a government certification. The <strong>Yoga Certification Board (YCB)</strong> under the Ministry of AYUSH runs the <strong>Level 1 Yoga Protocol Instructor</strong> course, which is at least <strong>200 hours</strong> with both a theory and a practical exam. It is the most recognised and trusted credential in the country, so look for teachers and schools approved by the YCB.</p>
-        <p>This is general health information, not medical advice. If you have an injury, are pregnant, or have a health condition, check with your doctor before you start, and learn poses from a qualified teacher.</p>
-        <blockquote>Start with Hatha, try the free Y-Break app first, then pay for a class once the habit sticks.</blockquote>
-      </div>
-    </article>
-
-    <div class="toast-message" id="toast-message"></div>
+<div class="toast-message" id="toast-message"></div>
 
     <div class="share-modal" id="share-modal">
       <div class="share-modal__content">
@@ -779,6 +763,24 @@
       return;
     }
     document.getElementById('form-page').style.display = 'none';
+    /* fill the booking summary from the answers just submitted */
+    function textVal(id){ var el=document.getElementById(id); return (el && el.value.trim() !== '') ? el.value.trim() : '—'; }
+    function radioLabel(name){
+      var c=document.querySelector('input[name="'+name+'"]:checked');
+      if(!c) return '—';
+      var l=document.querySelector('label[for="'+c.id+'"]');
+      return l ? l.textContent.trim() : '—';
+    }
+    document.getElementById('summary-name').textContent = textVal('6b047498ffacbb004589b7f6');
+    document.getElementById('summary-phone').textContent = textVal('6b047498ffacbb004589b7f7');
+    document.getElementById('summary-address').textContent = textVal('6b047498ffacbb004589b7f8');
+    document.getElementById('summary-age').textContent = textVal('6b047498ffacbb004589b7f9');
+    document.getElementById('summary-mode').textContent = radioLabel('6b047498ffacbb004589b7fa');
+    document.getElementById('summary-service').textContent = radioLabel('6b047498ffacbb004589b7fd');
+    document.getElementById('summary-fee').textContent = radioLabel('6b047498ffacbb004589b800');
+    document.getElementById('summary-payment').textContent = radioLabel('6b047498ffacbb004589b805');
+    document.getElementById('inline-success-root').style.display = 'block';
+    document.getElementById('booking-summary').style.display = 'block';
     var card = document.getElementById('article-submitted');
     card.classList.remove('is-visible');
     card.classList.add('is-submitting');
@@ -802,6 +804,8 @@
     card.classList.remove('is-visible');
     document.getElementById('article-install-byline').classList.remove('is-visible');
     clearFormSilently();
+    document.getElementById('booking-summary').style.display = 'none';
+    document.getElementById('inline-success-root').style.display = 'none';
     document.getElementById('form-page').style.display = 'block';
     window.scrollTo({top:0, behavior:'instant'});
   }

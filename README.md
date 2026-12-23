@@ -28,19 +28,19 @@ Rebuilt field-for-field from browser-saved copies of the live page
     "This form content is not created or endorsed by SurveyHeart - Report Abuse"
     disclaimer (SurveyHeart opens the About popup), scroll FAB, fixed bottom
     bar with the live "Answered n of 8" chip (and the ✓ submit icon on mobile)
-  - **Submitted card** after a valid submit — spinner → green tick,
-    "Submitted / Thanks for completing this form!", Share pill,
-    Add Response button, and the "Create a form like this with SurveyHeart — INSTALL" byline
-  - **Article section** below the form, exactly as served: heading
-    "Yoga in India 2026: How to Start, What It Costs, and Which Style Fits You",
-    the original hero photo (`assets/sh_1782220736119.jpg`), blue-dot byline
-    "24 June 2026, 11:20 AM" with Copy/Share pills, all paragraphs with their
-    bold pricing highlights, and the closing blockquote
+  - **After submission only** — the whole success section below the form
+    (Submitted card + booking summary) is hidden until a valid submit:
+    spinner → green tick, "Submitted / Thanks for completing this form!",
+    Share pill, Add Response button, the
+    "Create a form like this with SurveyHeart — INSTALL" byline, and an
+    **Appointment Booking** summary card listing the answers just submitted
+    (name, phone/email, address, age, mode of visit, service needed,
+    booking fee, payment method). The Yoga article that SurveyHeart serves
+    below this form has been removed entirely, per the form owner's request.
   - **Share Form Link** modal — link field, blue Copy Link button, and the
     FaceBook / WhatsApp / GMail / LinkedIn / X icons, using the original SVGs
-- `assets/` — the form's own files taken from the saved page: hero photo,
-  SurveyHeart logo (About popup), Google Play badge, and the exact
-  share/done/expand/close/copy icons.
+- `assets/` — the form's own files taken from the saved page: SurveyHeart logo
+  (About popup), Google Play badge, and the exact share/done/expand/close/copy icons.
 
 ## Behaviour
 
