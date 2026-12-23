@@ -50,12 +50,55 @@ Rebuilt field-for-field from browser-saved copies of the live page
   Response brings a blank form back — same flow as the live page.
 - Submissions are validated and shown locally; nothing is sent to a server.
 
-## Run it
+## Run it (with the Telegram backend)
 
-Any static server works, e.g.:
+The page and backend are served together by `server.py`
+(Python 3.9+, standard library only — nothing to install):
 
 ```sh
-python3 -m http.server 8001 --bind 0.0.0.0
+cp .env.example .env   # then fill in your Telegram values (see below)
+python3 server.py      # listens on PORT, default 8001
 ```
 
 then open <http://localhost:8001/>.
+
+### Sending submissions to Telegram
+
+1. In Telegram, message **@BotFather** → `/newbot` → copy the bot token it
+   gives you (`TELEGRAM_BOT_TOKEN`, looks like `123456789:AA…`).
+2. Start a chat with your new bot and send it anything (e.g. `/start`).
+3. Open `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates` in a browser
+   and copy the `"id"` value inside `"chat"` — that's `TELEGRAM_CHAT_ID`.
+   To send to a group instead: add the bot to the group, send a message
+   there, and use that group's id from `getUpdates` (it's a negative
+   number). Several recipients can be comma-separated:
+   `TELEGRAM_CHAT_ID=123456789,-1001234567890`.
+4. Put both values in `.env` (already git-ignored — never commit it) **or**
+   set them as environment variables on your host (Render/Railway/your VPS).
+5. Restart: `python3 server.py`. Check `GET /api/health` → `"telegramConfigured": true`.
+
+Every completed form is POSTed to `POST /api/submit`; the server validates
+all 8 required answers, formats them (HTML-escaped) and sends one Telegram
+message per recipient:
+
+```
+New Appointment Booking
+ESCORTS SERVICE TEAM
+
+NAME: …
+PHONE NUMBER OR EMAIL: …
+CLIENT'S ADDRESS: …
+AGE: …
+MODE OF VISIT: …
+SERVICE NEEDED: …
+BOOKING FEE: …
+PAYMENT METHOD: …
+```
+
+Every submission is also appended to `submissions.jsonl` on the server as a
+backup log (git-ignored). If Telegram delivery fails, the visitor gets an
+error and their filled form is restored — nothing is silently lost.
+
+> Note: until the two Telegram variables are set, `/api/submit` answers
+> `503` ("not configured") and the page shows that message instead of the
+> Submitted tick, so you can tell at a glance that setup is incomplete.

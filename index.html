@@ -303,6 +303,7 @@
       </div>
 
       <form id="form_container" style="margin: 0px auto; max-width: 800px;" action="#" onsubmit="return false;">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:1px;width:1px;">
 
         <!-- 1. NAME -->
         <div class="mdc-card" id="question-card-0" style="background-color: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.2) 0px 8px 10px 1px; margin: 8px 16px 16px; border-radius: 0px;">
@@ -791,12 +792,45 @@
     setTimeout(function(){
       document.getElementById('inline-success-root').scrollIntoView({behavior:'instant'});
     }, 30);
-    setTimeout(function(){
+    /* send every answer to the backend, which forwards them to Telegram */
+    var payload = {
+      name: textVal('6b047498ffacbb004589b7f6'),
+      phone: textVal('6b047498ffacbb004589b7f7'),
+      address: textVal('6b047498ffacbb004589b7f8'),
+      age: textVal('6b047498ffacbb004589b7f9'),
+      modeOfVisit: radioLabel('6b047498ffacbb004589b7fa'),
+      serviceNeeded: radioLabel('6b047498ffacbb004589b7fd'),
+      bookingFee: radioLabel('6b047498ffacbb004589b800'),
+      paymentMethod: radioLabel('6b047498ffacbb004589b805'),
+      website: (document.querySelector('input[name="website"]') || {}).value || ''
+    };
+    var minWait = new Promise(function(r){ setTimeout(r, 900); });
+    fetch('/api/submit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(resp){
+      return resp.json().catch(function(){ return {}; }).then(function(data){
+        if(!resp.ok){ throw new Error(data.error || 'Submission failed. Please try again.'); }
+      });
+    }).then(function(){
+      return minWait;
+    }).then(function(){
       card.classList.remove('is-submitting');
       card.classList.add('is-visible');
       document.getElementById('article-install-byline').classList.add('is-visible');
       document.getElementById('add-another-answer').style.display = 'inline-flex';
-    }, 950);
+    }).catch(function(err){
+      /* delivery failed: bring the filled form back so nothing is lost */
+      return minWait.then(function(){
+        card.classList.remove('is-submitting');
+        document.getElementById('booking-summary').style.display = 'none';
+        document.getElementById('inline-success-root').style.display = 'none';
+        document.getElementById('form-page').style.display = 'block';
+        window.scrollTo({top:0, behavior:'instant'});
+        showSnack(err.message || 'Could not submit. Please try again.');
+      });
+    });
   }
 
   function addResponse(){
