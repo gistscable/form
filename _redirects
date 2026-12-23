@@ -1,0 +1,2 @@
+/api/submit /.netlify/functions/submit 200
+/api/health /.netlify/functions/health 200

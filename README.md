@@ -102,3 +102,37 @@ error and their filled form is restored — nothing is silently lost.
 > Note: until the two Telegram variables are set, `/api/submit` answers
 > `503` ("not configured") and the page shows that message instead of the
 > Submitted tick, so you can tell at a glance that setup is incomplete.
+
+### Deploying on Netlify (recommended for this repo)
+
+Netlify can't run `server.py`, so the same backend is included as a
+Netlify Function (`netlify/functions/submit.mjs`), routed to the same
+`/api/submit` address the form already posts to (see `_redirects`).
+A matching `netlify.toml` sets publish = repo root and
+functions = `netlify/functions` — no build step needed.
+
+1. **Connect the repo:** Netlify → *Add new site → Import an existing
+   project* → pick this repository and the branch
+   `arena/d103e0d8-form` (publish directory `.`, functions directory
+   `netlify/functions` — already set in `netlify.toml`).
+   Or deploy from your machine with the CLI:
+   `npx netlify deploy --prod --dir=. --functions=netlify/functions`
+2. **Add your Telegram secrets:** Site configuration → *Environment
+   variables* → add:
+   - `TELEGRAM_BOT_TOKEN` = token from @BotFather
+   - `TELEGRAM_CHAT_ID` = chat id from `getUpdates` (comma-separate
+     several ids to send to multiple chats/groups)
+   Make sure both are shared with *Functions* (and Builds if shown).
+   ⚠️ Never paste the token in chat/code — env vars only.
+3. **Redeploy** (Deploys → *Trigger deploy → Clear cache and deploy site*)
+   so the functions pick up the new variables.
+4. **Test:** open your Netlify URL → `/api/health` should return
+   `"telegramConfigured": true`. Then fill and submit the form — the
+   booking arrives as a Telegram message in your bot chat.
+
+Local test with the Netlify CLI (uses your `.env`):
+`npx netlify dev` → http://localhost:8888
+
+Note: on Netlify there's no `submissions.jsonl` backup log (functions
+can't write persistent files) — Telegram is the delivery + record.
+Keep `server.py` for VPS/other hosts where you want that local log.
